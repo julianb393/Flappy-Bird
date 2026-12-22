@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d0wqxaq1sr2v2"]
+
+[ext_resource type="Texture2D" uid="uid://gioivmqfcgtt" path="res://sprites/yellowbird-upflap.png" id="1_hqtel"]
+[ext_resource type="Texture2D" uid="uid://c053y7sfbyiwl" path="res://sprites/yellowbird-midflap.png" id="2_sweqy"]
+[ext_resource type="Texture2D" uid="uid://bmaagxsfvrh7l" path="res://sprites/yellowbird-downflap.png" id="3_2hs0m"]
+[ext_resource type="Script" uid="uid://chbm1rxcwmxr1" path="res://Player.cs" id="4_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://ce85ufrp826jo" path="res://audio/die.wav" id="5_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://bobregbhve5hk" path="res://audio/wing.wav" id="6_1jxqw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2hs0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_sweqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_hqtel")
+}],
+"loop": 0,
+"name": &"flap",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1bvp3"]
+radius = 10.4
+height = 27.199999
+
+[node name="Player" type="Area2D" unique_id=1882183962]
+scale = Vector2(2.5, 2.5)
+collision_mask = 2
+script = ExtResource("4_1jxqw")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1920751813]
+scale = Vector2(0.99999976, 0.99999976)
+sprite_frames = SubResource("SpriteFrames_hqtel")
+animation = &"flap"
+frame = 2
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1671729690]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1bvp3")
+
+[node name="DieAudio" type="AudioStreamPlayer2D" parent="." unique_id=825728971]
+stream = ExtResource("5_2hs0m")
+
+[node name="FlapAudio" type="AudioStreamPlayer2D" parent="." unique_id=248510306]
+stream = ExtResource("6_1jxqw")

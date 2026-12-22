@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cu7ghelpc2hac"]
+
+[ext_resource type="Script" uid="uid://rnpqd1na1gdn" path="res://PipePair.cs" id="1_bmsf8"]
+[ext_resource type="Texture2D" uid="uid://bo1lmb0r0mjso" path="res://sprites/pipe-green.png" id="1_nep78"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bmsf8"]
+size = Vector2(46.999996, 319)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nep78"]
+size = Vector2(7, 101)
+
+[node name="PipePair" type="Node2D" unique_id=619673403]
+position = Vector2(0, -155)
+script = ExtResource("1_bmsf8")
+
+[node name="TopPipe" type="Area2D" parent="." unique_id=1546605076]
+position = Vector2(52, 200)
+rotation = 3.1415927
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="TopPipe" unique_id=1985744800]
+texture = ExtResource("1_nep78")
+centered = false
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe" unique_id=945897363]
+position = Vector2(26.50002, 161.5)
+shape = SubResource("RectangleShape2D_bmsf8")
+
+[node name="BottomPipe" type="Area2D" parent="." unique_id=1232633475]
+position = Vector2(0, 300)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomPipe" unique_id=535758021]
+texture = ExtResource("1_nep78")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPipe" unique_id=291392926]
+position = Vector2(26, 161)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_bmsf8")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=2091718793]
+position = Vector2(52.5, 249.5)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=1999697392]
+shape = SubResource("RectangleShape2D_nep78")
+
+[connection signal="area_entered" from="ScoreArea" to="." method="OnScoreAreaEntered"]

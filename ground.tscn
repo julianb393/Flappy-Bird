@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dpw5bv7a17q38"]
+
+[ext_resource type="Texture2D" uid="uid://cdu6gh2sh2mni" path="res://sprites/base.png" id="1_yh8r4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yh8r4"]
+size = Vector2(336, 112)
+
+[node name="Ground" type="Area2D" unique_id=1233215992]
+position = Vector2(0, 400)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1782765189]
+repeat_size = Vector2(336, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=601692]
+texture = ExtResource("1_yh8r4")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1914412232]
+position = Vector2(167, 57)
+shape = SubResource("RectangleShape2D_yh8r4")

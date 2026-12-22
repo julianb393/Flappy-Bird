@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bvpnynt0wo3dj"]
+
+[ext_resource type="Script" uid="uid://tcf1m6ev2lvy" path="res://Main.cs" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dxstkemf3si21" path="res://sprites/background-day.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://d0wqxaq1sr2v2" path="res://player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dpw5bv7a17q38" path="res://ground.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://coowdei6qf14b" path="res://Pipes.cs" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cu7ghelpc2hac" path="res://pipe_pair.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ctjnvnfwjyior" path="res://hud.tscn" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://bgs77vhkaqksb" path="res://audio/point.wav" id="8_5vw27"]
+
+[node name="Main" type="Node2D" unique_id=1477138937]
+script = ExtResource("1_1bvp3")
+
+[node name="Background" type="Parallax2D" parent="." unique_id=1306161621]
+repeat_size = Vector2(288, 0)
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background" unique_id=2127567074]
+texture = ExtResource("1_ig7tw")
+centered = false
+
+[node name="Ground" parent="." unique_id=1233215992 instance=ExtResource("3_h2yge")]
+
+[node name="Player" parent="." unique_id=1627203411 instance=ExtResource("2_0xm2m")]
+position = Vector2(100, 100)
+scale = Vector2(1, 1)
+
+[node name="Pipes" type="Node2D" parent="." unique_id=580008748]
+script = ExtResource("5_7mycd")
+
+[node name="PipePair" parent="Pipes" unique_id=619673403 instance=ExtResource("5_lquwl")]
+position = Vector2(290, -125)
+
+[node name="PipePair2" parent="Pipes" unique_id=1751622866 instance=ExtResource("5_lquwl")]
+position = Vector2(650, -51)
+
+[node name="PipePair3" parent="Pipes" unique_id=2109635837 instance=ExtResource("5_lquwl")]
+position = Vector2(470, -62)
+
+[node name="HUD" parent="." unique_id=1109894629 instance=ExtResource("7_272bh")]
+
+[node name="ScoreAudio" type="AudioStreamPlayer2D" parent="." unique_id=382335228]
+stream = ExtResource("8_5vw27")
+
+[connection signal="Died" from="Player" to="." method="GameOver"]
+[connection signal="area_entered" from="Player" to="Player" method="OnAreaEntered"]
+[connection signal="Scored" from="Pipes/PipePair" to="." method="OnPipePairScored"]
+[connection signal="Scored" from="Pipes/PipePair2" to="." method="OnPipePairScored"]
+[connection signal="Scored" from="Pipes/PipePair3" to="." method="OnPipePairScored"]
