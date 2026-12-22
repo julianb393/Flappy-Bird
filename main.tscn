@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://tcf1m6ev2lvy" path="res://Main.cs" id="1_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://dxstkemf3si21" path="res://sprites/background-day.png" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://d0wqxaq1sr2v2" path="res://player.tscn" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://dpw5bv7a17q38" path="res://ground.tscn" id="3_h2yge"]
-[ext_resource type="Script" uid="uid://coowdei6qf14b" path="res://Pipes.cs" id="5_7mycd"]
-[ext_resource type="PackedScene" uid="uid://cu7ghelpc2hac" path="res://pipe_pair.tscn" id="5_lquwl"]
-[ext_resource type="PackedScene" uid="uid://ctjnvnfwjyior" path="res://hud.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://d0wqxaq1sr2v2" path="res://player/player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dpw5bv7a17q38" path="res://ground/ground.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://coowdei6qf14b" path="res://pipes/Pipes.cs" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cu7ghelpc2hac" path="res://pipes/pipe_pair.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ctjnvnfwjyior" path="res://hud/hud.tscn" id="7_272bh"]
 [ext_resource type="AudioStream" uid="uid://bgs77vhkaqksb" path="res://audio/point.wav" id="8_5vw27"]
 
 [node name="Main" type="Node2D" unique_id=1477138937]
@@ -29,7 +29,7 @@ scale = Vector2(1, 1)
 script = ExtResource("5_7mycd")
 
 [node name="PipePair" parent="Pipes" unique_id=619673403 instance=ExtResource("5_lquwl")]
-position = Vector2(290, -125)
+position = Vector2(290, -105)
 
 [node name="PipePair2" parent="Pipes" unique_id=1751622866 instance=ExtResource("5_lquwl")]
 position = Vector2(650, -51)

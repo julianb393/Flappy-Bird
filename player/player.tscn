@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://gioivmqfcgtt" path="res://sprites/yellowbird-upflap.png" id="1_hqtel"]
 [ext_resource type="Texture2D" uid="uid://c053y7sfbyiwl" path="res://sprites/yellowbird-midflap.png" id="2_sweqy"]
 [ext_resource type="Texture2D" uid="uid://bmaagxsfvrh7l" path="res://sprites/yellowbird-downflap.png" id="3_2hs0m"]
-[ext_resource type="Script" uid="uid://chbm1rxcwmxr1" path="res://Player.cs" id="4_1jxqw"]
+[ext_resource type="Script" uid="uid://chbm1rxcwmxr1" path="res://player/Player.cs" id="4_1jxqw"]
 [ext_resource type="AudioStream" uid="uid://ce85ufrp826jo" path="res://audio/die.wav" id="5_2hs0m"]
 [ext_resource type="AudioStream" uid="uid://bobregbhve5hk" path="res://audio/wing.wav" id="6_1jxqw"]
 

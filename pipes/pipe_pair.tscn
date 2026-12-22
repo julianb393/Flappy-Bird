@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cu7ghelpc2hac"]
 
-[ext_resource type="Script" uid="uid://rnpqd1na1gdn" path="res://PipePair.cs" id="1_bmsf8"]
+[ext_resource type="Script" uid="uid://rnpqd1na1gdn" path="res://pipes/PipePair.cs" id="1_bmsf8"]
 [ext_resource type="Texture2D" uid="uid://bo1lmb0r0mjso" path="res://sprites/pipe-green.png" id="1_nep78"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bmsf8"]

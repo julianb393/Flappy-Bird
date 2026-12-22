@@ -5,7 +5,7 @@ using System.Linq;
 
 public partial class Pipes : Node2D
 {
-	private readonly (float Min, float Max) _spawnRange = (-125f, 90f);
+	private readonly (float Min, float Max) _spawnRange = (-105f, 90f);
 
 	private Vector2 _screenSize;
 

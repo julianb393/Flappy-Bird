@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ctjnvnfwjyior"]
 
 [ext_resource type="FontFile" uid="uid://c75neyir3btwe" path="res://font/FlappyBirdRegular-9Pq0.ttf" id="1_37p78"]
-[ext_resource type="Script" uid="uid://5tcopb7h4agp" path="res://Hud.cs" id="1_64ctp"]
+[ext_resource type="Script" uid="uid://5tcopb7h4agp" path="res://hud/Hud.cs" id="1_64ctp"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1109894629]
 script = ExtResource("1_64ctp")
